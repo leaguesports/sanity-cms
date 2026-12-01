@@ -1,10 +1,10 @@
 import type {StructureResolver} from 'sanity/structure'
 
-const HIGHLIGHTED_TYPES = ['guide']
+const HIGHLIGHTED_TYPES = ['guide', 'special']
 
 /**
- * Explicit Guides list for Studio UI. The `guide` type is already in schema;
- * this only highlights it in the desk. Other types stay on the default lists.
+ * Explicit Guides and Specials lists for Studio UI.
+ * Other types stay on the default lists.
  */
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -15,6 +15,11 @@ export const structure: StructureResolver = (S) =>
         .id('guides')
         .schemaType('guide')
         .child(S.documentTypeList('guide').title('Guides')),
+      S.listItem()
+        .title('Specials')
+        .id('specials')
+        .schemaType('special')
+        .child(S.documentTypeList('special').title('Specials')),
       S.divider(),
       ...S.documentTypeListItems().filter(
         (listItem) => !HIGHLIGHTED_TYPES.includes(listItem.getId() ?? ''),

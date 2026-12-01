@@ -6,5 +6,16 @@ import sport from './sport'
 import series from './series'
 import guide from './guide'
 import metroPage from './metroPage'
+import special from './special'
 
-export const schemaTypes = [location, venue, sport, series, event, blockContent, guide, metroPage]
+export const schemaTypes = [
+  location,
+  venue,
+  sport,
+  series,
+  event,
+  special,
+  blockContent,
+  guide,
+  metroPage,
+]
