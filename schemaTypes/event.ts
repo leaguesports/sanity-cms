@@ -1,4 +1,4 @@
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export default defineType({
   name: 'event',
@@ -20,6 +20,13 @@ export default defineType({
       },
     }),
     defineField({
+      name: 'previousSlugs',
+      title: 'Previous slugs',
+      type: 'array',
+      description: 'Old URL slugs listed here 301 to the current slug.',
+      of: [defineArrayMember({type: 'string'})],
+    }),
+    defineField({
       name: 'series',
       title: 'Series',
       type: 'string',
@@ -32,6 +39,14 @@ export default defineType({
           {
             title: 'Six Nations',
             value: 'six-nations',
+          },
+          {
+            title: 'MotoGP',
+            value: 'moto-gp',
+          },
+          {
+            title: 'Rugby',
+            value: 'rugby',
           },
         ],
       },
