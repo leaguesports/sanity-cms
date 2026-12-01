@@ -556,6 +556,12 @@ export default defineType({
       type: 'object',
       group: 'seo',
       fields: [
+        defineField({
+          name: 'title',
+          title: 'SEO title',
+          type: 'string',
+          description: 'Used for the page <title>. Falls back to ogTitle when empty.',
+        }),
         defineField({name: 'description', title: 'Description', type: 'text', rows: 3}),
         defineField({name: 'keywords', title: 'Keywords', type: 'array', of: [{type: 'string'}]}),
         defineField({name: 'author', title: 'Author', type: 'string'}),
