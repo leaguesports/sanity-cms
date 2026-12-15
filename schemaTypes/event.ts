@@ -27,6 +27,14 @@ export default defineType({
       of: [defineArrayMember({type: 'string'})],
     }),
     defineField({
+      name: 'heroImage',
+      title: 'Match photo',
+      type: 'image',
+      description:
+        'Shown behind the featured match card and the event page header. Use a photo you have the rights to (no club crests). Falls back to the sport image.',
+      options: {hotspot: true},
+    }),
+    defineField({
       name: 'series',
       title: 'Series',
       type: 'string',
